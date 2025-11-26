@@ -1,0 +1,74 @@
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Poppins',system-ui,-apple-system,sans-serif;background:#0f0f0f;color:#eee}
+body.light{background:#f5f5f5;color:#222}
+.logo{width:40px;height:40px;border-radius:8px;margin-right:10px}
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#000;color:#fff;position:sticky;top:0;z-index:1000;backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:8px}
+.site-title{font-size:20px;font-weight:800}
+.actions{display:flex;gap:8px}
+.hamburger,.mode-toggle{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;padding:8px 12px;border-radius:10px;cursor:pointer;transition:transform .2s,background .3s}
+.hamburger:hover,.mode-toggle:hover{transform:translateY(-1px);background:rgba(255,255,255,0.18)}
+
+/* Sidebar + overlay */
+.sidebar{position:fixed;top:0;left:-300px;width:300px;height:100vh;background:rgba(20,20,20,0.5);backdrop-filter:blur(12px);border-right:1px solid rgba(255,255,255,0.2);padding:20px;z-index:1200;transition:left .35s ease}
+.sidebar.open{left:0}
+.sidebar nav a{display:block;color:#fff;text-decoration:none;padding:10px 6px;border-radius:8px;margin:8px 0;transition:background .3s,color .3s}
+.sidebar nav a:hover{background:rgba(255,255,255,0.08);color:#d4af37}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:1100}
+.overlay.show{opacity:1;pointer-events:auto}
+
+/* Hero */
+.hero{min-height:62vh;display:grid;place-items:center;text-align:center;color:#fff;background:linear-gradient(135deg,#0b0b0b,#1a1a1a);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%, rgba(212,175,55,.15), transparent 40%),radial-gradient(circle at 70% 60%, rgba(212,175,55,.12), transparent 42%);transform:translateZ(0);}
+.hero-content{transform:translateZ(0);}
+.title{font-size:clamp(36px,6vw,70px);font-weight:900;letter-spacing:.5px}
+.subtitle{max-width:900px;margin:12px auto 24px;color:#cfcfcf;font-size:20px}
+.cta-group{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid #d4af37;color:#fff;background:#000;transition:transform .2s,background .3s,color .3s}
+.btn.secondary{background:transparent;color:#fff}
+.btn:hover{transform:translateY(-2px);background:#1c1c1c;color:#d4af37}
+
+/* Cards */
+.section{padding:32px 20px;max-width:1100px;margin:0 auto}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding:24px 20px}
+.card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.25);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px) rotateY(3deg);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+
+/* Pricing */
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.price-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.25);transition:transform .3s}
+.price-card:hover{transform:translateY(-4px) scale(1.02)}
+.price{font-size:26px;font-weight:900;margin:10px 0;color:#d4af37}
+.price-card ul{margin:10px 0 0 18px;color:#cfcfcf}
+
+/* Portfolio */
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.portfolio-grid img{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,0.15);box-shadow:0 10px 20px rgba(0,0,0,.25);transition:transform .3s}
+.portfolio-grid img:hover{transform:translateY(-4px)}
+
+/* Forms */
+.contact-form{max-width:520px;margin:24px auto;display:flex;flex-direction:column;gap:12px}
+.contact-form input,.contact-form textarea{padding:14px;border:1px solid rgba(255,255,255,0.25);border-radius:12px;background:rgba(255,255,255,0.08);color:#fff}
+.contact-form button{align-self:flex-start}
+
+/* Footer */
+.footer{background:#000;color:#fff;margin-top:40px;padding:24px;text-align:center;border-top:1px solid rgba(255,255,255,.15)}
+
+/* Animations */
+.fade-in{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* Light theme overrides */
+body.light .header{background:#fff;color:#111;border-bottom:1px solid #ddd}
+body.light .hamburger,body.light .mode-toggle{color:#111;background:#eee;border-color:#ddd}
+body.light .sidebar{background:rgba(255,255,255,0.6);color:#111;border-right:1px solid #ddd}
+body.light .sidebar nav a{color:#111}
+body.light .sidebar nav a:hover{background:rgba(0,0,0,0.06);color:#d4af37}
+body.light .hero{color:#111;background:linear-gradient(135deg,#fafafa,#eaeaea)}
+body.light .subtitle{color:#555}
+body.light .btn{background:#fff;color:#111}
+body.light .card,body.light .price-card{background:rgba(255,255,255,0.9);border:1px solid #e6e6e6;color:#222}
+body.light .contact-form input,body.light .contact-form textarea{background:#fff;color:#111;border-color:#ddd}
+body.light .footer{background:#111;color:#fff}
